@@ -11,6 +11,8 @@
         -moz-transition-duration: 4s;
         -webkit-transition-property: text-shadow;
         -webkit-transition-duration: 4s;
+        transition-property: text-shadow;
+        transition-duration: 4s;
         text-shadow: none;
       }
       body.blurry {
@@ -18,6 +20,8 @@
         -moz-transition-duration: 4s;
         -webkit-transition-property: text-shadow;
         -webkit-transition-duration: 4s;
+        transition-property: text-shadow;
+        transition-duration: 4s;
         text-shadow: #fff 0px 0px 25px;
       }
       a {
@@ -70,6 +74,167 @@
       li {
         margin: 1em 0em;
       }
+      .signup-section {
+        margin: 2em 0em;
+        text-align: left;
+      }
+      .signup-button {
+        background-color: #55aaff;
+        color: #ffffff;
+        border: none;
+        padding: 12px 24px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+      .signup-button:hover {
+        background-color: #4499ee;
+      }
+      
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+      
+      .modal-content {
+        background-color: #ffffff;
+        margin: 10% auto;
+        padding: 20px;
+        border-radius: 8px;
+        width: 90%;
+        max-width: 400px;
+        position: relative;
+        color: #33342D;
+      }
+      
+      .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        line-height: 1;
+      }
+      
+      .close:hover,
+      .close:focus {
+        color: #000;
+      }
+      
+      .modal h3 {
+        margin-top: 0;
+        color: #33342D;
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+      
+      .modal form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .modal input[type="text"],
+      .modal input[type="email"] {
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px;
+        color: #33342D;
+      }
+      
+      .modal input[type="text"]:focus,
+      .modal input[type="email"]:focus {
+        outline: none;
+        border-color: #55aaff;
+      }
+      
+      .modal button[type="submit"] {
+        background-color: #55aaff;
+        color: #ffffff;
+        border: none;
+        padding: 12px 24px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+      
+      .modal button[type="submit"]:hover {
+        background-color: #4499ee;
+      }
+      
+      #message {
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 4px;
+        display: none;
+      }
+      
+      #message.success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      
+      #message.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      
+      /* Responsive Design for Mobile Devices */
+      @media screen and (max-width: 768px) {
+        .modal-content {
+          margin: 5% auto;
+          width: 95%;
+          padding: 15px;
+        }
+        
+        .signup-button {
+          width: 100%;
+          padding: 14px 24px;
+          font-size: 18px;
+        }
+        
+        .modal input[type="text"],
+        .modal input[type="email"] {
+          padding: 14px;
+          font-size: 18px;
+        }
+        
+        .modal button[type="submit"] {
+          padding: 14px 24px;
+          font-size: 18px;
+        }
+        
+        .close {
+          font-size: 32px;
+        }
+      }
+      
+      @media screen and (max-width: 480px) {
+        .modal-content {
+          margin: 2% auto;
+          width: 98%;
+          padding: 10px;
+        }
+        
+        .modal h3 {
+          font-size: 20px;
+          margin-bottom: 15px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -80,6 +245,9 @@
     </div>
     <div class="linksColumn">
       <h2>What's Next?</h2>
+      <div class="signup-section">
+        <button id="signupBtn" class="signup-button">Sign Up</button>
+      </div>
       <ul>
         <li><a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html">AWS Elastic Beanstalk overview</a></li>
         <li><a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/concepts.html">AWS Elastic Beanstalk concepts</a></li>
@@ -89,5 +257,167 @@
         <li><a href="https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.logging.html">Working with Logs</a></li>
       </ul>
     </div>
+    
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Sign Up</h3>
+        <form id="signupForm">
+          <input type="text" id="name" name="name" placeholder="Full Name" required>
+          <input type="email" id="email" name="email" placeholder="Email Address" required>
+          <button type="submit">Submit</button>
+        </form>
+        <div id="message"></div>
+      </div>
+    </div>
+    
+    <script>
+      // Get modal elements
+      var modal = document.getElementById('signupModal');
+      var signupBtn = document.getElementById('signupBtn');
+      var closeBtn = document.getElementsByClassName('close')[0];
+      var signupForm = document.getElementById('signupForm');
+      var messageDiv = document.getElementById('message');
+      var nameInput = document.getElementById('name');
+      var emailInput = document.getElementById('email');
+      
+      // Show modal when sign up button is clicked
+      signupBtn.onclick = function() {
+        modal.style.display = 'block';
+        // Clear any previous messages and form data
+        clearMessage();
+        signupForm.reset();
+      }
+      
+      // Hide modal when close button is clicked
+      closeBtn.onclick = function() {
+        modal.style.display = 'none';
+      }
+      
+      // Hide modal when clicking outside of it
+      window.onclick = function(event) {
+        if (event.target == modal) {
+          modal.style.display = 'none';
+        }
+      }
+      
+      // Email validation function
+      function isValidEmail(email) {
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+      }
+      
+      // Form validation function
+      function validateForm() {
+        var name = nameInput.value.trim();
+        var email = emailInput.value.trim();
+        var errors = [];
+        
+        // Check required fields
+        if (!name) {
+          errors.push('Full name is required');
+        }
+        
+        if (!email) {
+          errors.push('Email address is required');
+        } else if (!isValidEmail(email)) {
+          errors.push('Please enter a valid email address');
+        }
+        
+        return errors;
+      }
+      
+      // Display message function
+      function showMessage(message, isSuccess) {
+        messageDiv.textContent = message;
+        messageDiv.className = isSuccess ? 'success' : 'error';
+        messageDiv.style.display = 'block';
+      }
+      
+      // Clear message function
+      function clearMessage() {
+        messageDiv.style.display = 'none';
+        messageDiv.className = '';
+        messageDiv.textContent = '';
+      }
+      
+      // Handle form submission
+      signupForm.onsubmit = function(event) {
+        event.preventDefault(); // Prevent page reload
+        
+        // Clear any previous messages
+        clearMessage();
+        
+        // Validate form
+        var errors = validateForm();
+        if (errors.length > 0) {
+          showMessage(errors.join('. '), false);
+          return;
+        }
+        
+        // Prepare form data
+        var formData = {
+          name: nameInput.value.trim(),
+          email: emailInput.value.trim()
+        };
+        
+        // Disable submit button during request
+        var submitBtn = signupForm.querySelector('button[type="submit"]');
+        var originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+        
+        // Create AJAX request
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '/signup', true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            // Re-enable submit button
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+            
+            try {
+              var response = JSON.parse(xhr.responseText);
+              
+              if (xhr.status === 200 && response.success) {
+                showMessage(response.message || 'Sign up successful! Thank you for registering.', true);
+                // Clear form on success
+                signupForm.reset();
+              } else {
+                showMessage(response.message || 'An error occurred. Please try again.', false);
+              }
+            } catch (e) {
+              // Handle non-JSON responses or parsing errors
+              if (xhr.status === 200) {
+                showMessage('Sign up successful! Thank you for registering.', true);
+                signupForm.reset();
+              } else {
+                showMessage('An error occurred. Please try again.', false);
+              }
+            }
+          }
+        };
+        
+        xhr.onerror = function() {
+          // Re-enable submit button
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+          showMessage('Network error. Please check your connection and try again.', false);
+        };
+        
+        // Send the request
+        xhr.send(JSON.stringify(formData));
+      };
+      
+      // Handle escape key to close modal
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && modal.style.display === 'block') {
+          modal.style.display = 'none';
+        }
+      });
+    </script>
   </body>
 </html>
